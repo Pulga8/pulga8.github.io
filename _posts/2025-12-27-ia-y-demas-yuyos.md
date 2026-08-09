@@ -37,26 +37,26 @@ Este post busca hablar sobre un tipo en particular de IA, la **IA Generativa**, 
 
 ## IA
 
-Arranquemos, la **IA** se llama así "**inteligencia artificial**" por una cuestión filosófica donde para no ligarla a la inteligencia humana, le pusieron artificial. (Entiéndase esto escrito de forma burda y expres, hay muchísimo de porqué se llama así y de si está bien o no, y demás debate). En lo cotidiano se le llama "**IA**" a los **Agentes de AI** y aquí haremos una breve pausa para desarrollar sobre esto.
+Arranquemos, la **IA** se llama así "**inteligencia artificial**" por una cuestión filosófica donde para no ligarla a la inteligencia humana, le pusieron artificial. (Entiéndase esto escrito de forma burda y expres, hay muchísimo de porqué se llama así y de si está bien o no, y demás debate). En lo cotidiano se utiliza el término "**IA**" para hacer referencia a **Agentes de AI** o **productos que usan modelos de AI** y aquí haremos una breve pausa para desarrollar sobre esto.
 
-* **IA:** es un concepto general, es una temática, como quien dice "Construcción", es toda un área que abarca muchos sub-temas así como en la contrucción pueden ser: Electricidad, Plomería, Albañilería, etc.
+* **IA:** es un campo general, una temática, como quien dice "Construcción", es toda un área que abarca muchos sub-temas así como en la contrucción pueden ser: Electricidad, Plomería, Albañilería, etc.
 
 * **LLM:** La sigla LLM proviene del inglés Large Language Model, o sea "Modelo Grande de Lenguaje".En esta analogía con la construcción podría ser por ejemplo un albañil. Pero si quisieramos ir un poquito más a lo técnico se lo pueden imaginar como un modelo probabilístico, si esta definición no les suena de nada, entonces tomemos el siguiente ejemplo de a que nos referimos con "modelo probabilístico": Si vas al kiosko a comprar un fernet y el kioskero te pregunta "vas a llevar coca también?" acá el kioskero estaría haciendo de "modelo probabilístico", estaría adivinando en base al contexto que ofrecerte. Un LLM hace algo mucho más complejo que esto pero es una buena primera intuición.
 
 * **Agente de IA:** Sería el capataz, que puede calcular cuantos ladrillos comprar, cuales paredes levantar primero, cuantos albañiles contratar, esto es; tiene las herramientas y maneja la organización para saber cuando hacer cada cosa. Y un poquitito más tecnico es un programa que tiene la posibilidad de ejecutar otros programas e utiliza LLMs para hacer tareas. Por ejemplo: ChatGPT cuando le pedís que te de lista de precios de algún producto: Primero busca en la web ---> luego los lista.
 Si ChatGPT fuera un LLM a secas no podría buscar en la web e inventaría la respuesta armando una lista de precios ficticios.
 
-Entonces todas estas **IA**s que conocemos como Claude, Perplexity, Gemini, ChatGPT, etc, no son simplemente **LLM**s, son agentes, productos que integran **LLM**s, por ende son IA.
+Entonces todas estas **IA**s que conocemos como Claude, Perplexity, Gemini, ChatGPT, etc, no son simplemente **LLM**s, son productos que integran varios **LLM**s, por ende son IA.
 Por eso, cuando decimos "Estoy usando una IA" probablemente estamos hablando de un producto o sistema de IA, y no de un LLM aislado.
 Muchos de estos productos nombrados son además **LLM**s "Multimodal" esto es, les podés insertar texto, imagenes, audios, etc.
 
 Resumiendo:
 
-**IA** --> Concepto general.
+**IA** --> Campo general.
 **LLM** --> Un modelo probabilístico.
 **Agente** --> Un programa autónomo que toma decisiones y ejecuta herramientas utilizando LLMs.
 
-Pero por más que haga cosas increíbles sigue siendo por debajo un LLM el cual es una enorme **función probabilística** que realiza millones de cálculos en poquísimo tiempo generando texto, imágenes, o videos, que parecieran "reales" por una cuestión de que son construcciones realizadas en base a lo más probable.
+Pero por más que haga cosas increíbles sigue siendo por debajo un LLM el cual es una enorme **función probabilística** que realiza millones de cálculos en poquísimo tiempo, generando  construcciones realizadas en base a lo más probable.
 
 > La **IA** en sí no es una función probabilística, los LLM sí, pero aún no definimos qué es un LLM.
 
@@ -141,6 +141,10 @@ ANI → **Machine Learning** → **Deep Learning** → **Generative AI**.
 Por ejemplo las traducciones, los sistemas de recomendación de compras, o películas, son parte de la IA, pero no es IA generativa.
 Lo que más usamos son **LLMs** "Large Language Model", grandes modelos de lenguaje, reitero: tales como ChatGPT, Claude, DeepSeek, etc, que son un tipo de **IA Generativa**. Cuando hablamos de LLMs hacemos referencia a lo que se llama "modelo". ChatGPT, Claude, DeepSeek, etc, son más que sólo un modelo porque son aplicaciones, dentro de ellas podés elegir distintos modelos y hacer más cosas, ustedes que los usan sabrán mejor que yo.
 
+![LLMs que permite la interfaz de ChatGPT](/assets/img/LLMs.png)
+
+> Por ejemplo en la imagen podemos ver distintos modelos que nos permite usar ChatGPT: GPT-5.5 y GPT-5.6 son dos modelos distintos.
+
 
 Se puso jodido el post pero es complejo comentar estas cosas, y además peco de poner cosas "simplificadas" con cosas "complejas" haciendo un posteo generalista.
 
@@ -152,7 +156,12 @@ Basaremos el post analizando sobre un **LLM GPT (Generative Pre-Training)**, o s
 
 > En la web propuesta se observa un decoder-only con alguna que otra variación respecto a la arquitectura estándar que está a la izquierda en la imagen. Quizás para ubicarse visualizar las "Add & Norm" que son las mismas que las "layer norm" en color amarillo.
 
-Por lo que el posteo será hablar de sus etapas, o capas:
+Estos bichos tienen dos momentos distintos:
+
+1. Entrenamiento
+2. Inferencia o uso
+
+Por lo que el posteo será hablar de sus etapas, o capas en el momento de Inferencia/Uso:
 
 1. **Tokenizer/Embedding**
 2. **Self Attention**
@@ -222,7 +231,7 @@ Todo esto está basado fuertemente en la lingüística, proviene del Procesamien
 
 #### Tokenicemos y embeddiemos una palabra(?
 
-Para que sea más visible al diferencia entre palabras y tokens utilizaremos "Tokenización basada en caracteres" donde cada token representa un caracter de nuestro lenguaje natural, como vimos debemos convertir cada palabra en un "token".
+Para que sea más visible la diferencia entre palabras del lenguaje natural, partiremos la palabra en caracteres y tokens utilizaremos "Tokenización basada en caracteres" donde cada token representa un caracter de nuestro lenguaje natural, como vimos debemos convertir cada palabra en un "token".
 Tomemos una palabra como ejemplo: "Maradona"
 
 1. Tokenización → `tokens = ["M", "a", "r", "a", "d", "o", "n", "a"]`
@@ -252,8 +261,16 @@ $$\text{Input Embedding} = \text{Token Embedding} + \text{Positional Embedding}$
 Como si fuera ArtAttack nos quedaremos con este resultado sacado sin fundamento, pero para que se vea qué es lo que se enviará a la primer etapa del transformer.
 
 Si el Token Embedding del caracter "M" era: [0.21, -0.45, 0.87, 0.12, -0.54, 0.62]
+
 Y el Positional Embedding de la posición 0 era: [0.10,  0.27, 0.29, 0.36,  0.07, -0.01]
-Entonces el **Input Embedding** será ("M", posición 0) = [0.31, -0.18, 1.16, 0.48, -0.47, 0.61] dado que este es el resultado de realizar la adición de [0.21, -0.45, 0.87, 0.12, -0.54, 0.62] + [0.10,  0.27, 0.29, 0.36,  0.07, -0.01].
+
+Entonces el **Input Embedding** será:
+
+$$("M", posición 0) = [0.31, -0.18, 1.16, 0.48, -0.47, 0.61]$$
+
+Dado que este es el resultado de realizar la adición de:
+
+$$[0.21, -0.45, 0.87, 0.12, -0.54, 0.62] + [0.10,  0.27, 0.29, 0.36,  0.07, -0.01]$$
 
 Por lo que el Input Embedding resultante de "Maradona" será una matriz de 8x6:
 
