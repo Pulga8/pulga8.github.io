@@ -44,9 +44,9 @@ La **mecanotransducción** es el proceso por el cual una célula convierte una f
 
 Otra cosa que nombró Gaby es que: "Todo es información", esto me linkió automáticamente con el deep learning.
 
-Volviendo a la mecanostransducción, hay un caso donde las dos cosas anteriores se combinan: **la cicatrización**. Las células del borde de una herida quedan estiradas, proliferan, avanzan sobre la herida y, cuando la cierran, el tejido se reacomoda.
+Volviendo a la mecanotransducción, hay un caso donde las dos cosas anteriores se combinan: **la cicatrización**. Las células del borde de una herida quedan estiradas, proliferan, avanzan sobre la herida y, cuando la cierran, el tejido se reacomoda.
 
-Entonces me generó la duda de: y si a una red le doy algo parecido, ¿aprende mejor o que pasa?
+Entonces me generó la duda de: y si a una red le doy algo parecido, ¿aprende mejor o qué pasa?
 
 ## Células artificiales que reparan imágenes
 
@@ -88,7 +88,7 @@ Estos autómatas tienen un problema conocido: si los entrenás con 40 pasos y lo
 {: .box-warning}
 Aposté todo al rojo y escribí las hipótesis **antes** de ejecutar resultados, esperaba: que el mecánico empatara en heridas normales, que generalizara mejor a heridas grandes, que fuera más estable y que la tensión importara más que el simple crecimiento.
 
-## You see what happend Larry? / Ves lo que pasa Larry?
+## You see what happens Larry? / Ves lo que pasa Larry?
 
 ![Ves lo que pasa Larry?](/assets/img/larry.jpg)
 
@@ -112,7 +112,7 @@ Acá van los números (más alto es mejor):
 
 La regla mecánica tiene un umbral que decide cuándo una célula está "estirada", y ese umbral se aprende. Empezó en 0,049 y el entrenamiento lo bajó a 0,03. Con un umbral tan bajo, casi todas las células cuentan como estiradas y casi ninguna **muere**.
 
-Osea: el optimizador desactivó el mecanismo de freno, porque el entrenamiento solo miraba el paso 40 y para el paso 40 frenar no servía de nada.
+O sea: el optimizador desactivó el mecanismo de freno, porque el entrenamiento solo miraba el paso 40 y para el paso 40 frenar no servía de nada.
 
 Y en heridas grandes el problema era otro: como las células nuevas nacen "a media vida", trabajan a media velocidad, y la cicatrización no llega al centro a tiempo. Esto se ve bien en los ejemplos: el mecánico deja un centro oscuro.
 
@@ -122,7 +122,7 @@ Y en heridas grandes el problema era otro: como las células nuevas nacen "a med
 
 Si nada premiaba frenar entonces obviamente había que premiarlo. Ahora entonces en cada iteración de entrenamiento, el autómata corre un número de pasos **al azar entre 40 y 100**. Así no le sirve "acertar en el paso 40 y que después se destartale".
 
-Funcionó... :glasses: para todos:
+Funcionó... 😎 para todos:
 
 | Autómata | Herida normal, 200 pasos (antes) | Herida normal, 200 pasos (ahora) |
 | --- | --- | --- |
@@ -138,7 +138,7 @@ El mecánico siguió quedando último. Con más pasos achicó la distancia en he
 
 ## ¿Por qué no funcionó?
 
-La "tensión" que medía era **cuánto difiere una célula del promedio de sus vecinas**. Y uno de los filtros con los que el autómata percibe el mundo es el *laplaciano*, que mide... exactamente eso xD el que aprendió fuí yo no la red.
+La "tensión" que medía era **cuánto difiere una célula del promedio de sus vecinas**. Y uno de los filtros con los que el autómata percibe el mundo es el *laplaciano*, que mide... exactamente eso xD el que aprendió fui yo no la red.
 
 **Le estaba dando a la red un sentido que ya tenía.** Lo único que agregaba era una regla estricta sobre qué hacer con esa información, y la red que puede aprender su propia regla la descartó.
 
